@@ -3,51 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Interview: Lighting, Audio & Camera Setup | Bitew Studio Lab</title>
+  <title>The Interview: Lighting, Audio &amp; Camera Setup | Bitew Studio Lab</title>
 
   <!-- External Stylesheets & Fonts -->
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
   <style>
     :root {
       --primary-color: #0d6efd;
+      --font-heading: "Poppins", "Inter", sans-serif;
       --card-bg: #ffffff;
       --card-border: #e2e8f0;
-      --text-main: #1f2937;
+      --text-main: #0f172a;
       --text-muted: #64748b;
       --accent-gold: #f59e0b;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
 
     body {
-      font-family: "Poppins", sans-serif;
-      font-size: 15px;
-      line-height: 1.65;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 17.5px;
+      line-height: 1.75;
       color: var(--text-main);
       background-color: #f8fafc;
       margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Fixed Sticky Navigation */
+    /* Sticky Navigation Bar (Matches Audio & Sequence) */
     .top-nav {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: #ffffff;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 10px rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid var(--card-border);
     }
-    .top-nav a {
+    .top-nav .nav-container {
+      max-width: 1350px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 16px;
+    }
+    .brand-tag {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      color: #0f172a;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-tag small {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .nav-links a {
       font-weight: 500;
-      font-size: 0.9rem;
-      letter-spacing: 0.3px;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
       color: #334155;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .top-nav a:hover {
+    .nav-links a:hover {
       background-color: #f1f5f9;
       color: var(--primary-color);
     }
@@ -60,16 +109,17 @@
       text-align: center;
     }
     .hero-title {
-      font-size: 2.8rem;
-      font-weight: 700;
+      font-family: var(--font-heading);
+      font-size: 2.9rem;
+      font-weight: 800;
       letter-spacing: -0.5px;
       margin: 0 0 16px;
     }
     .hero-lead {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto 24px;
-      font-size: 1.15rem;
-      line-height: 1.6;
+      font-size: 1.18rem;
+      line-height: 1.65;
       color: #cbd5e1;
     }
 
@@ -83,23 +133,30 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
       overflow: hidden;
     }
+    .content-section p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
 
     .section-heading {
-      font-size: 1.8rem;
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
       font-weight: 700;
       color: #0f172a;
-      margin: 0 0 8px;
+      margin: 0 0 12px;
       border-bottom: 2px solid #e2e8f0;
       padding-bottom: 10px;
     }
     .sub-heading {
-      font-size: 1.3rem;
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
       font-weight: 600;
       color: #1e293b;
       margin: 28px 0 12px;
     }
     .sub-sub-heading {
-      font-size: 1.1rem;
+      font-family: var(--font-heading);
+      font-size: 1.12rem;
       font-weight: 600;
       color: #334155;
       margin: 20px 0 8px;
@@ -108,13 +165,15 @@
     /* Grid Layouts */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      align-items: stretch;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 24px;
       margin: 24px 0;
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      align-items: stretch;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 24px;
       margin: 24px 0;
     }
@@ -135,10 +194,11 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
     }
     .card-header-badge {
+      font-family: var(--font-heading);
       background: #f1f5f9;
-      padding: 12px 18px;
-      font-weight: 600;
-      font-size: 1.05rem;
+      padding: 13px 18px;
+      font-weight: 700;
+      font-size: 1.12rem;
       color: #0f172a;
       border-bottom: 1px solid #e2e8f0;
       display: flex;
@@ -151,10 +211,26 @@
       display: flex;
       flex-direction: column;
     }
+    .card-body p {
+      font-size: 1rem;
+      line-height: 1.68;
+    }
     .card-footer {
       margin-top: auto;
       padding-top: 14px;
       border-top: 1px solid #f1f5f9;
+    }
+    .card-footer .w3-small {
+      font-size: 0.92rem !important;
+    }
+
+    /* Buttons */
+    .w3-button {
+      font-size: 1.02rem !important;
+    }
+    .w3-button.w3-padding-large {
+      font-size: 1.08rem !important;
+      padding: 12px 24px !important;
     }
 
     /* Images */
@@ -180,7 +256,9 @@
       border: 1px solid #e2e8f0;
       transition: opacity 0.2s;
     }
-    .diagram-img:hover { opacity: 0.92; }
+    .diagram-img:hover {
+      opacity: 0.92;
+    }
 
     /* Lists */
     .clean-list {
@@ -189,7 +267,8 @@
     }
     .clean-list li {
       margin-bottom: 8px;
-      font-size: 0.92rem;
+      font-size: 1.02rem;
+      line-height: 1.7;
       color: #334155;
     }
 
@@ -215,8 +294,8 @@
       gap: 6px;
     }
     .tab-btn {
-      padding: 10px 20px;
-      font-size: 0.95rem;
+      padding: 11px 22px;
+      font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
       background: #f1f5f9;
@@ -230,7 +309,7 @@
       color: #ffffff;
     }
 
-    /* FORCED MODAL OVERLAY STACKING (Fixes popup hidden behind header) */
+    /* FORCED MODAL OVERLAY STACKING */
     .w3-modal {
       z-index: 9999 !important;
       padding-top: 20px !important;
@@ -250,7 +329,7 @@
       width: 100%;
       height: 100%;
       overflow: auto;
-      background-color: rgba(0,0,0,0.88);
+      background-color: rgba(0, 0, 0, 0.88);
     }
     #imageModal img {
       margin: auto;
@@ -258,7 +337,7 @@
       max-width: 90%;
       max-height: 80vh;
       border-radius: 6px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
     }
     #caption {
       margin: 14px auto;
@@ -269,53 +348,54 @@
       max-width: 80%;
     }
 
-    /* MOBILE-SPECIFIC RULES (Fixes Header Size & Popup Truncation) */
+    /* MOBILE-SPECIFIC RULES (Matches Audio & Sequence Header Wrapping) */
     @media (max-width: 600px) {
-      .content-section { 
-        padding: 20px 14px; 
+      .content-section {
+        padding: 20px 14px;
       }
-      .hero-title { 
-        font-size: 2.1rem; 
+      .hero-title {
+        font-size: 2.1rem;
+      }
+      .section-heading {
+        font-size: 1.45rem;
       }
       .hero-container {
         padding: 40px 16px 32px;
       }
 
-      /* Slim, swipeable single-line navigation */
+      /* Wrapped two-row mobile header */
       .top-nav {
-        padding: 2px 0 !important;
+        padding: 6px 0 !important;
+        width: 100%;
       }
-      .top-nav .w3-bar {
+      .top-nav .nav-container {
+        padding: 4px 12px !important;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        width: 100%;
+      }
+      .top-nav .nav-links {
         display: flex !important;
-        overflow-x: auto !important;
-        white-space: nowrap !important;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
+        flex-wrap: wrap !important;
+        white-space: normal !important;
+        overflow-x: visible !important;
+        gap: 2px 6px;
+        width: 100%;
       }
-      .top-nav .w3-bar::-webkit-scrollbar {
-        display: none;
-      }
-      .top-nav a.w3-bar-item {
-        font-size: 0.8rem !important;
-        padding: 8px 12px !important;
-        flex-shrink: 0;
+      .top-nav .nav-links a {
+        font-size: 0.88rem !important;
+        padding: 5px 8px !important;
       }
 
-      /* Swipeable tab buttons */
+      /* Wrapped tab buttons on mobile */
       .tab-bar {
-        overflow-x: auto;
-        white-space: nowrap;
-        flex-wrap: nowrap;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .tab-bar::-webkit-scrollbar {
-        display: none;
+        flex-wrap: wrap;
+        gap: 6px;
       }
       .tab-btn {
         padding: 8px 14px;
-        font-size: 0.85rem;
-        flex-shrink: 0;
+        font-size: 0.9rem;
       }
 
       /* Centered, properly scaled modal dialog on phone screens */
@@ -342,20 +422,24 @@
       }
     }
   </style>
-  
 </head>
 <body>
 
   <!-- Sticky Top Navigation Bar -->
   <header class="top-nav">
-    <div class="w3-content w3-bar w3-padding-small" style="max-width:1300px;">
-      <a href="#header" class="w3-bar-item w3-button">Home</a>
-      <a href="#setup" class="w3-bar-item w3-button">Interview Setup</a>
-      <a href="#c-stand" class="w3-bar-item w3-button">C-Stand &amp; Safety</a>
-      <a href="#instruments" class="w3-bar-item w3-button">Lighting Instruments</a>
-      <a href="#accessories" class="w3-bar-item w3-button">Modifiers &amp; Gels</a>
-      <a href="#audio-acoustics" class="w3-bar-item w3-button">Audio &amp; Acoustics</a>
-     <!--  <a href="#contact" class="w3-bar-item w3-button">Contact</a> -->
+    <div class="nav-container">
+      <a href="#header" class="brand-tag">
+        <i class="fa fa-film w3-text-blue"></i>
+        <span>Bitew Studio Lab <small>(BSL)</small></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#header">Home</a>
+        <a href="#setup">Interview Setup</a>
+        <a href="#c-stand">C-Stand &amp; Safety</a>
+        <a href="#instruments">Lighting Instruments</a>
+        <a href="#accessories">Modifiers &amp; Gels</a>
+        <a href="#audio-acoustics">Audio &amp; Acoustics</a>
+      </nav>
     </div>
   </header>
 
@@ -364,10 +448,10 @@
     <div class="w3-content" style="max-width:960px;">
       <h1 class="hero-title">The Interview Production Guide</h1>
       <p class="hero-lead">
-        An interview is a structured dialogue where one party asks targeted questions and participants respond. 
+        An interview is a structured dialogue where one party asks targeted questions and participants respond.
         Whether staging a one-on-one exchange or managing a multi-microphone, multi-camera shoot, master the core technical requirements of 3-point lighting, framing geometry, and clear acoustics.
       </p>
-      <button class="w3-button w3-blue w3-round-large w3-padding-large" 
+      <button class="w3-button w3-blue w3-round-large w3-padding-large"
               onclick="document.getElementById('aboutModal').style.display='block'">
         About Bitew Studio Lab
       </button>
@@ -392,8 +476,8 @@
             <i class="fa fa-lightbulb-o w3-text-amber"></i>
           </div>
           <div class="card-body">
-            <img class="guide-img" 
-                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqgtAp7c2w-xb27d-rWzOk7GJf7QF9Dp7vAx5wRTtJ9zMKfif2gKhi6bb68UI8GmajrDoJGEC7Sk1Y4RsdaKmzSyzN0V0FyQJr1N0AigX5pDSSBFuQk6znN_E3_v3NeDSfe7608AHAUPecR-trrVuKiOGctSqA68kHm5CKt3H5oHJ9nv2R5GdHXsDqxkg/s1993/2.png" 
+            <img class="guide-img"
+                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqgtAp7c2w-xb27d-rWzOk7GJf7QF9Dp7vAx5wRTtJ9zMKfif2gKhi6bb68UI8GmajrDoJGEC7Sk1Y4RsdaKmzSyzN0V0FyQJr1N0AigX5pDSSBFuQk6znN_E3_v3NeDSfe7608AHAUPecR-trrVuKiOGctSqA68kHm5CKt3H5oHJ9nv2R5GdHXsDqxkg/s1993/2.png"
                  alt="3-Point Lighting Setup" onclick="openLightbox(this)">
             <p><strong>The Foundation of Cinematic Lighting:</strong></p>
             <ul class="clean-list">
@@ -416,8 +500,8 @@
             <i class="fa fa-video-camera w3-text-indigo"></i>
           </div>
           <div class="card-body">
-            <img class="guide-img" 
-                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzzJ078NZa93VCD6qPtLI6vtvP5a9wWO7LGZyXsq_ciFoC6HqnCwfPn0JPOHndO1DFXqPeM00iG_ugbhT4qvnDCO0BuEhbCBXeLzgMD8-U9dVZaQw4PAiv4VkMthOtMmso32HUI6Az70hM0ciZJyEXnkWfjTCroChVkaii5De3Tq5PTSX7CM80IdkV88M/s1551/3.png" 
+            <img class="guide-img"
+                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzzJ078NZa93VCD6qPtLI6vtvP5a9wWO7LGZyXsq_ciFoC6HqnCwfPn0JPOHndO1DFXqPeM00iG_ugbhT4qvnDCO0BuEhbCBXeLzgMD8-U9dVZaQw4PAiv4VkMthOtMmso32HUI6Az70hM0ciZJyEXnkWfjTCroChVkaii5De3Tq5PTSX7CM80IdkV88M/s1551/3.png"
                  alt="Placement and Distance Chart" onclick="openLightbox(this)">
             <p><strong>Physical Distance Rules:</strong></p>
             <ul class="clean-list">
@@ -439,8 +523,8 @@
             <i class="fa fa-comments-o w3-text-teal"></i>
           </div>
           <div class="card-body">
-            <img class="guide-img" 
-                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidsAE5g0rr0Yns5_0c_vWwzBF-pCpt4jiM2FEoEMsOgdNddmZrrvBU0T9KtyK2VAD0Oq_PXK60vN3yK57eR6QE_ot0afFlvwaksQ91NFHy463-fkczEKdqbbQx2FtMFpWqxOZ-ZHACQ-y5u18shxT7A97L-mxWzl1IRkkAX8GiXZDetzfWdWl1Z8jF3kw/s1227/40.png" 
+            <img class="guide-img"
+                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidsAE5g0rr0Yns5_0c_vWwzBF-pCpt4jiM2FEoEMsOgdNddmZrrvBU0T9KtyK2VAD0Oq_PXK60vN3yK57eR6QE_ot0afFlvwaksQ91NFHy463-fkczEKdqbbQx2FtMFpWqxOZ-ZHACQ-y5u18shxT7A97L-mxWzl1IRkkAX8GiXZDetzfWdWl1Z8jF3kw/s1227/40.png"
                  alt="Interview Setting" onclick="openLightbox(this)">
             <p><strong>Setting the Mood:</strong></p>
             <ul class="clean-list">
@@ -464,9 +548,9 @@
         The Century Stand (C-Stand) is an essential workhorse on set for positioning lights, flags, bounce cards, and overhead boom microphones. Safe rigging prevents heavy equipment from tipping over and causing injury.
       </p>
 
-      <div class="grid-2">
+      <div class="grid-2" style="align-items: center;">
         <div>
-          <h3 class="sub-heading">Rigging &amp; Safety Protocol</h3>
+          <h3 class="sub-heading" style="margin-top:0;">Rigging &amp; Safety Protocol</h3>
           <ul class="clean-list">
             <li><strong>Leg Stance:</strong> The tallest leg must point directly forward underneath the load (the boom or light arm) for maximum leverage.</li>
             <li><strong>Sandbag Placement:</strong> Always drape the sandbag over the largest, highest leg without letting it touch the ground. If the bag rests on the floor, its weight is not supporting the stand.</li>
@@ -485,7 +569,7 @@
         </div>
 
         <div>
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgd0CX86YvPscxduJ8ID9yRju0Vmqg4C5CHK2jA3XQSj6RN70ELEg1mdFU7d2iaLWhXKXS4k_E4fZ36ftgylRhlwGSC_0T9_y2kYzdXz2-CHVfVG_sEpd3GHXKU1BTJoZPtEEh8x8JdDLoDcXcEA9QGLr5YhK55bQHtgQjA6EijuJLBPyNISfqOns00Zes/s1566/4.png" 
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgd0CX86YvPscxduJ8ID9yRju0Vmqg4C5CHK2jA3XQSj6RN70ELEg1mdFU7d2iaLWhXKXS4k_E4fZ36ftgylRhlwGSC_0T9_y2kYzdXz2-CHVfVG_sEpd3GHXKU1BTJoZPtEEh8x8JdDLoDcXcEA9QGLr5YhK55bQHtgQjA6EijuJLBPyNISfqOns00Zes/s1566/4.png"
                alt="C-Stand Rigging Diagram" class="diagram-img" onclick="openLightbox(this)">
           <p class="w3-center w3-small w3-text-grey">Standard C-Stand setup with knuckle and sandbag orientation.</p>
         </div>
@@ -504,8 +588,8 @@
         <article class="edu-card">
           <div class="card-header-badge">Tungsten-Halogen (Quartz)</div>
           <div class="card-body">
-            <img class="guide-img" 
-                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4ziCMCDxB2B4Bkp8OD_ez3m_-6PzlrpKQaLbxKh1VvKTqmJbkKD8BZgu7eIbpw5aN0vS8m2-i9jgzL1eT9V0EYx9h4NFrNX4ljM20EEJgHsHctpng8At4P_9t2VIeXS5ub5cQ07nkBFpvzed3x5sJoM9uP3_pyzqcaas8nHS7SXn6jJTJuNGfq5kII64/s750/1.png" 
+            <img class="guide-img"
+                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4ziCMCDxB2B4Bkp8OD_ez3m_-6PzlrpKQaLbxKh1VvKTqmJbkKD8BZgu7eIbpw5aN0vS8m2-i9jgzL1eT9V0EYx9h4NFrNX4ljM20EEJgHsHctpng8At4P_9t2VIeXS5ub5cQ07nkBFpvzed3x5sJoM9uP3_pyzqcaas8nHS7SXn6jJTJuNGfq5kII64/s750/1.png"
                  alt="Quartz Light" onclick="openLightbox(this)">
             <p>
               Tungsten-halogen lamps reach intense temperatures, making active ventilation essential.
@@ -521,8 +605,8 @@
         <article class="edu-card">
           <div class="card-header-badge">Fresnel Spotlights</div>
           <div class="card-body">
-            <img class="guide-img" 
-                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEil06BUoOFzaamfw4fULyjQrba751B1O_yCzUsa1CxWVdxSbgbAXTu4RTkQEeuQk4We1inkfxDSxjBz1maeJXrYQGQdhwyPL65TFDbKid71VhnG5drouOt4w_-zUKajLAZV9BiOpany0-jdgUxPTR7GwIdoLweYDrLOg42oc45q1mMFVlyPMBIhjYJcJCk/s846/6.png" 
+            <img class="guide-img"
+                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEil06BUoOFzaamfw4fULyjQrba751B1O_yCzUsa1CxWVdxSbgbAXTu4RTkQEeuQk4We1inkfxDSxjBz1maeJXrYQGQdhwyPL65TFDbKid71VhnG5drouOt4w_-zUKajLAZV9BiOpany0-jdgUxPTR7GwIdoLweYDrLOg42oc45q1mMFVlyPMBIhjYJcJCk/s846/6.png"
                  alt="Fresnel Instrument" onclick="openLightbox(this)">
             <p>
               Named after French physicist Augustin-Jean Fresnel, these lenses use concentric stepped glass rings to focus and gently diffuse light.
@@ -538,8 +622,8 @@
         <article class="edu-card">
           <div class="card-header-badge">Modern Studio LEDs</div>
           <div class="card-body">
-            <img class="guide-img" 
-                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhRpume9ZrZqzYuTKIsYBn42npyM3dgHsRd1HSVF8Ok2rd9glAZFfV6mbEx7Iw5uhaNIh8z0cqQjW8RWXvJ2ro08SDnZvLQpZM2KeCepKFLUq5c0adYO1jjTPhAbSrYhFDZhsBZPMEX6tzoTgpEF72oOqHbL8C-w2bLguRit8gygpYuIGKeVlUWSofIBY8/s750/3.png" 
+            <img class="guide-img"
+                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhRpume9ZrZqzYuTKIsYBn42npyM3dgHsRd1HSVF8Ok2rd9glAZFfV6mbEx7Iw5uhaNIh8z0cqQjW8RWXvJ2ro08SDnZvLQpZM2KeCepKFLUq5c0adYO1jjTPhAbSrYhFDZhsBZPMEX6tzoTgpEF72oOqHbL8C-w2bLguRit8gygpYuIGKeVlUWSofIBY8/s750/3.png"
                  alt="Studio LED Fixture" onclick="openLightbox(this)">
             <p>
               Light Emitting Diodes (LEDs) have transformed film lighting with high efficiency and color flexibility.
@@ -596,8 +680,8 @@
         <article class="edu-card">
           <div class="card-header-badge">The Scoop (Fill Light)</div>
           <div class="card-body">
-            <img class="guide-img" 
-                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0l6qauebSdqP4sjBUQ18QUAYGZM5JFWyw18XO25GNy0XkfI4p8XX2aRCq0a_lgtgz5b2sQS0wKAwhJTQHsWXSaY9_sBcvsZvS8ghDfWe-JFzr8s3GG-E0b-k9GGOkxKv0YYf0hrNRQXzVnVk1Js-S2fF54lz3RtpLUoQFmeK3XPoWTIny1hdIuEcQeQ4/s750/5.png" 
+            <img class="guide-img"
+                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0l6qauebSdqP4sjBUQ18QUAYGZM5JFWyw18XO25GNy0XkfI4p8XX2aRCq0a_lgtgz5b2sQS0wKAwhJTQHsWXSaY9_sBcvsZvS8ghDfWe-JFzr8s3GG-E0b-k9GGOkxKv0YYf0hrNRQXzVnVk1Js-S2fF54lz3RtpLUoQFmeK3XPoWTIny1hdIuEcQeQ4/s750/5.png"
                  alt="Scoop Light" onclick="openLightbox(this)">
             <p>
               Scoops lack lenses, using a rounded reflective bowl to flood broad areas with soft fill light. Typically fitted with front square frames to support scrims or diffusers.
@@ -609,8 +693,8 @@
         <article class="edu-card">
           <div class="card-header-badge">Ellipsoidal &amp; Gobos</div>
           <div class="card-body">
-            <img class="guide-img" 
-                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3HlwBnck2tm2LOfu-QYPEApZhjrR0US9q4v12JkXrAUUH2qvJmcpd_-MuneN16sE0sz9lguL39BnnPWeZ9_jiyc6YAdwI4YD_2OnC-jbiE8vAy6_DxzIl07Rw06BwoDKLJIQbnjO8IKJr-O8FDXi5hs4y1qNawWVWWR6jYSgyloQHRl3qnERLLyG9-e8/s750/6.png" 
+            <img class="guide-img"
+                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg3HlwBnck2tm2LOfu-QYPEApZhjrR0US9q4v12JkXrAUUH2qvJmcpd_-MuneN16sE0sz9lguL39BnnPWeZ9_jiyc6YAdwI4YD_2OnC-jbiE8vAy6_DxzIl07Rw06BwoDKLJIQbnjO8IKJr-O8FDXi5hs4y1qNawWVWWR6jYSgyloQHRl3qnERLLyG9-e8/s750/6.png"
                  alt="Ellipsoidal Spotlight" onclick="openLightbox(this)">
             <p>
               Produces sharp, focused beams of light. Accepts metal cutouts called <strong>cookies (cucalori)</strong> or <strong>gobos ("go-between")</strong> to project window blinds, abstract patterns, or stained glass onto backgrounds.
@@ -622,8 +706,8 @@
         <article class="edu-card">
           <div class="card-header-badge">Barn Doors &amp; Flags</div>
           <div class="card-body">
-            <img class="guide-img" 
-                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhejeVWvQFbjVVCzEk7NJnxwdKQBq_jlKXuBhZ3686QeUlJut6BTCp3NSq-znVovntqrFjkn8dMVOUb2TvaLHy4HzRO7ORTIvKwmikpsFB7n6vL_7lYWJf1Y4Fb9vaqQzH9oD7TBw2IXMW718IGfnoA5F4P5rkLVrxqV-bF-XJ4ulXaobDha2xBxHZDCfs/s1041/13.png" 
+            <img class="guide-img"
+                 src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhejeVWvQFbjVVCzEk7NJnxwdKQBq_jlKXuBhZ3686QeUlJut6BTCp3NSq-znVovntqrFjkn8dMVOUb2TvaLHy4HzRO7ORTIvKwmikpsFB7n6vL_7lYWJf1Y4Fb9vaqQzH9oD7TBw2IXMW718IGfnoA5F4P5rkLVrxqV-bF-XJ4ulXaobDha2xBxHZDCfs/s1041/13.png"
                  alt="Barn Doors" onclick="openLightbox(this)">
             <p>
               Adjustable matte-black metal flaps mask off spill light. Barn doors create a soft cutoff edge, while independent black flags set further from the light create crisp, defined cutoffs.
@@ -635,12 +719,12 @@
       <!-- Cookies / Pattern projection diagrams -->
       <div class="grid-2" style="margin-top: 24px;">
         <div>
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwcdlFI-PuJj62bFpcSiF9WTETRrvovOJscwzIG0nUbUEV9nzgcQBY9IWC9mPLVC9BDN-C2I1nhJTWABqzuHmo_N_BOMwi9CT36x9KIjypO2OUg5glgLUOV0-6X0x02HyX9okMADMtW94SiiNgMHsqxwploYsW5N59sQ8x2AX_Nsv36rQCOodDS-uE4xM/s750/7.png" 
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwcdlFI-PuJj62bFpcSiF9WTETRrvovOJscwzIG0nUbUEV9nzgcQBY9IWC9mPLVC9BDN-C2I1nhJTWABqzuHmo_N_BOMwi9CT36x9KIjypO2OUg5glgLUOV0-6X0x02HyX9okMADMtW94SiiNgMHsqxwploYsW5N59sQ8x2AX_Nsv36rQCOodDS-uE4xM/s750/7.png"
                alt="Cookie Insert Mechanism" class="diagram-img" onclick="openLightbox(this)">
           <p class="w3-small w3-text-grey w3-center">Internal slot holding a cookie (cucalorus) at the optical focal point.</p>
         </div>
         <div>
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiobY2MXl1WW5Bp6_CtrVDuBwumdqgPdS5iDdxSUJPPxqrNCVqfZdJQKRlQ1iQjAKCloW9ge_yEaYbLE8F9qhkni1Q5FRyKtPmPlxdQbtPivvIA_-z28Uo6WdNMSyQWrojOTPvYN7xcy_vnRDtVYn3k3hVDEWv6Tn9d3RC79V-6c5P5BGYLmg0k6K3tpjY/s1381/only-circle.png" 
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiobY2MXl1WW5Bp6_CtrVDuBwumdqgPdS5iDdxSUJPPxqrNCVqfZdJQKRlQ1iQjAKCloW9ge_yEaYbLE8F9qhkni1Q5FRyKtPmPlxdQbtPivvIA_-z28Uo6WdNMSyQWrojOTPvYN7xcy_vnRDtVYn3k3hVDEWv6Tn9d3RC79V-6c5P5BGYLmg0k6K3tpjY/s1381/only-circle.png"
                alt="Background Patterns" class="diagram-img" onclick="openLightbox(this)">
           <p class="w3-small w3-text-grey w3-center">Background breakup patterns cast on studio walls to create depth.</p>
         </div>
@@ -680,24 +764,23 @@
           <li><strong>dBSPL (Sound Pressure Level):</strong> Measures physical acoustic power in the air. 0 dBSPL represents the threshold of human hearing, while 135+ dBSPL marks the threshold of physical pain and immediate irreversible inner-ear damage.</li>
           <li><strong>dBm (Milliwatt Reference):</strong> Measures electrical voltage and signal power traveling through studio cables, mixers, and recorders. 0 dBm refers to nominal line level reference (+4 dBu in professional balanced audio).</li>
         </ul>
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPI_xraUDBIAlMrcLzke3YBRv9TVJ3cdH0KEfmhs6Es84thMuFnSKkoSKxKFmY0NBfFOpVHNv9Y2PWzx7UvrR1ajsFC8y1GLxTpvcDKb3CKMKz2Q4PsoEF_k66lbZq37_HZcHQLDvizF2futCm_bzZQwYWyrr44BBYgIePptDA2E8-kK_gWdqsZyG0Jx8/s1800/sound%20&amp;%20circle.png" 
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPI_xraUDBIAlMrcLzke3YBRv9TVJ3cdH0KEfmhs6Es84thMuFnSKkoSKxKFmY0NBfFOpVHNv9Y2PWzx7UvrR1ajsFC8y1GLxTpvcDKb3CKMKz2Q4PsoEF_k66lbZq37_HZcHQLDvizF2futCm_bzZQwYWyrr44BBYgIePptDA2E8-kK_gWdqsZyG0Jx8/s1800/sound%20&amp;%20circle.png"
              alt="dBSPL Acoustic Levels" class="diagram-img" style="max-width:550px;" onclick="openLightbox(this)">
-      <!--  <p class="w3-center w3-small w3-text-grey">Comparative sound pressure scale across common everyday acoustic sources.</p> -->
       </div>
 
       <!-- Tab 2: Analog vs Digital VU -->
       <div id="tab-meters" class="tab-content" style="display:none;">
         <h3 class="sub-heading">Monitoring Levels: Digital vs. Analog VU</h3>
         <p>
-          On traditional analog VU meters, <strong>0 dB</strong> represents standard operating level (+4 dBu). Signals peaking above 0 dB introduce warm harmonic saturation. 
+          On traditional analog VU meters, <strong>0 dB</strong> represents standard operating level (+4 dBu). Signals peaking above 0 dB introduce warm harmonic saturation.
           In digital recording, however, levels are measured relative to full scale (<strong>0 dBFS</strong>). Exceeding 0 dBFS clips the signal, producing harsh digital distortion.
         </p>
         <div class="grid-3">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEju68uDnbAIRggwX_68j6_w4EkE8aYQXXuKfyjnBdD3hjVm6PWnnEiX24bK8i0f-pzIb7xhrHO74IFVjGbbHw7zB4p1x0I6N31_4VpeEZGAOOfd3DIOOVD95AwG5R0qRp8jbOqSuS3vRDKc_QY3shhrc6y2fEXEje8GxXkgi8IiyONI4ojVoiGxGwYuEN8/s1199/Audiometter.png" 
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEju68uDnbAIRggwX_68j6_w4EkE8aYQXXuKfyjnBdD3hjVm6PWnnEiX24bK8i0f-pzIb7xhrHO74IFVjGbbHw7zB4p1x0I6N31_4VpeEZGAOOfd3DIOOVD95AwG5R0qRp8jbOqSuS3vRDKc_QY3shhrc6y2fEXEje8GxXkgi8IiyONI4ojVoiGxGwYuEN8/s1199/Audiometter.png"
                alt="Digital Peak Meter" class="diagram-img" onclick="openLightbox(this)">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNXU97beuVYVGnu2FB4Hn2_8BLC5zPeNV1SvQRJlJy28AdqSNxNTo07uF3PCr6R_Bf8A_DmNd5w8j3kHB73cSt4Gt1T5KGpNVGJ8eX-Oui-3O1WpsBAsAgIBjOnWDhyGW4XBvQyQ8jSZ6mCSImCcringdBlFwEcOFU-EshnjOHoYzUe0JcuflOt9oBYe0/s750/8.png" 
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNXU97beuVYVGnu2FB4Hn2_8BLC5zPeNV1SvQRJlJy28AdqSNxNTo07uF3PCr6R_Bf8A_DmNd5w8j3kHB73cSt4Gt1T5KGpNVGJ8eX-Oui-3O1WpsBAsAgIBjOnWDhyGW4XBvQyQ8jSZ6mCSImCcringdBlFwEcOFU-EshnjOHoYzUe0JcuflOt9oBYe0/s750/8.png"
                alt="Analog VU Meter Calibration" class="diagram-img" onclick="openLightbox(this)">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj3yVhvzEhCGIJ1z80sFXgwDwHjRPPvfPMt3P97LmWT_LoPyI3CBcfiMggFIQ3lUX27tBP23HTdkUJ1odV-ncEAaFn6ZsYqsmm6tPyKlnUguOlzgpWC52wfGLT0l9IgkpncxyZLivWK4fyxVKfRVT5ohyZ-IGDRYuFIuZS4hhMX3MCkCXph6xM9BF2P2os/s750/9.png" 
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj3yVhvzEhCGIJ1z80sFXgwDwHjRPPvfPMt3P97LmWT_LoPyI3CBcfiMggFIQ3lUX27tBP23HTdkUJ1odV-ncEAaFn6ZsYqsmm6tPyKlnUguOlzgpWC52wfGLT0l9IgkpncxyZLivWK4fyxVKfRVT5ohyZ-IGDRYuFIuZS4hhMX3MCkCXph6xM9BF2P2os/s750/9.png"
                alt="VU Needle Ballistics" class="diagram-img" onclick="openLightbox(this)">
         </div>
         <p class="w3-small w3-text-grey w3-center">Keep dialogue peaks hovering between -18 dBFS and -12 dBFS on digital meters to preserve headroom.</p>
@@ -710,9 +793,9 @@
           Human ears do not perceive all audible frequencies with equal sensitivity. Lower bass frequencies (around 50 Hz) and high treble notes require significantly greater acoustic sound pressure to sound as loud as mid-range human speech frequencies (1 kHz – 4 kHz).
         </p>
         <div class="grid-2">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi67UKyvVyFqqcVga0w1OT2lbGpj7T3V4WHCOIiOAWt8f6C1ieW_5KJHeoEXEMv7ttQtFW9hJk730b7idmjwddPjwhUVgwjv1hXzyUMvhJQRphHAMG51FF-Qf4rXdr5smsVYIAZM5wx_BG82jb3E-T-BPWOhR-vzgA7F3PTzq0dKnaI-dNJfw6zEWw05vE/s380/F.png" 
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi67UKyvVyFqqcVga0w1OT2lbGpj7T3V4WHCOIiOAWt8f6C1ieW_5KJHeoEXEMv7ttQtFW9hJk730b7idmjwddPjwhUVgwjv1hXzyUMvhJQRphHAMG51FF-Qf4rXdr5smsVYIAZM5wx_BG82jb3E-T-BPWOhR-vzgA7F3PTzq0dKnaI-dNJfw6zEWw05vE/s380/F.png"
                alt="Frequency Response Curve" class="diagram-img" onclick="openLightbox(this)">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhiCf-H5O3UQCuRisbzy-K8vzKC00oQO-q_KYzug4YEQFyO0_S4HbXEe2ELt92mKcG26LrElSDaLBHpBaFl0BC7jYG7FEfH8LgaSwSVj5W2q1pGVl2cKM6sEu_Azxgl-V3kLi1cIjJc_6pQA7HUPFtkYgxYsdHOrVq1m14KaiH1X3rTajWhBxCPG48EXYg/s750/10.png" 
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhiCf-H5O3UQCuRisbzy-K8vzKC00oQO-q_KYzug4YEQFyO0_S4HbXEe2ELt92mKcG26LrElSDaLBHpBaFl0BC7jYG7FEfH8LgaSwSVj5W2q1pGVl2cKM6sEu_Azxgl-V3kLi1cIjJc_6pQA7HUPFtkYgxYsdHOrVq1m14KaiH1X3rTajWhBxCPG48EXYg/s750/10.png"
                alt="Fletcher-Munson Equal Loudness" class="diagram-img" onclick="openLightbox(this)">
         </div>
         <p>
@@ -731,26 +814,10 @@
           <li><strong>Ideal Reverb:</strong> A slight amount of natural, diffused room reverberation is realistic and pleasant.</li>
           <li><strong>On-Location Fixes:</strong> Use heavy moving blankets, fabric sofas, carpets, and acoustic baffles to absorb harsh early reflections on interview locations.</li>
         </ul>
-        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizlwFDS5eU_lXvlFhk5l43raJ1ZAOSxuIQkj0JpfUE1TRs7srgFvuREIYEde-6fmQr0VmaWCMu7jBd622KRhWM-UZqvxPE5XykfqYLzROxvNBIG5z8u6_TfzO59jdwFwVCdOAFCF7Zaz3bZdnrroT92E3jExu0NvWC9v8H3URH_GtkpFC-a4WVB-Wbfog/s750/11.png" 
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEizlwFDS5eU_lXvlFhk5l43raJ1ZAOSxuIQkj0JpfUE1TRs7srgFvuREIYEde-6fmQr0VmaWCMu7jBd622KRhWM-UZqvxPE5XykfqYLzROxvNBIG5z8u6_TfzO59jdwFwVCdOAFCF7Zaz3bZdnrroT92E3jExu0NvWC9v8H3URH_GtkpFC-a4WVB-Wbfog/s750/11.png"
              alt="Soundproofing and Acoustic Diffusers" class="diagram-img" style="max-width:550px;" onclick="openLightbox(this)">
       </div>
     </section>
-
-    <!-- SECTION 6: CONTACT & INQUIRIES -->
-  <!--  <section id="contact" class="content-section w3-center">
-      <h2 class="section-heading" style="border-bottom:none;">Have Questions About Interview Production?</h2>
-      <p class="w3-text-grey" style="max-width:600px; margin: 0 auto 20px;">
-        Feel free to reach out to us! We are here to discuss your production ideas, camera packages, and lighting design. </p>
-
-      <div style="margin: 20px 0;">
-
-      <!--  <p><i class="fa fa-phone fa-fw w3-large w3-margin-right"></i> +1(650) 229-8641</p> -->
-
-
-     <!--   <a href="#" target="_blank" class="w3-button w3-blue w3-round w3-padding-large">
-          <i class="fa fa-envelope w3-margin-right"></i>Send Message </a>
-      </div>
-    </section> -->
 
   </main>
 
@@ -782,7 +849,8 @@
   <!-- Footer -->
   <footer class="w3-container w3-padding-32 w3-dark-grey w3-center">
     <a href="#header" class="w3-button w3-black w3-round w3-margin-bottom">
-      <i class="fa fa-arrow-up w3-margin-right"></i>To the Top </a>
+      <i class="fa fa-arrow-up w3-margin-right"></i>To the Top
+    </a>
 
   <!--   <p style="margin: 8px 0;">&copy; 2026 Bitew Studio Lab (BSL). All rights reserved.</p>
     <div style="font-size:0.85rem; color:#94a3b8; margin-top:8px;">
@@ -792,7 +860,6 @@
       <a href="https://www.bitews.com/disclaimer" target="_blank" class="w3-hover-text-white" style="color:#cbd5e1; text-decoration:none;">Disclaimer</a>
     </div>
     <p class="w3-small" style="color:#94a3b8; margin-top:12px;">Powered by <a href="https://www.bitews.com" target="_blank" style="color:#60a5fa;">BSL</a></p> -->
-
   </footer>
 
   <!-- Scripts -->
@@ -822,6 +889,14 @@
     function closeLightbox() {
       document.getElementById('imageModal').style.display = 'none';
     }
+
+    // Close About modal when clicking outside dialog
+    window.onclick = function(event) {
+      const aboutModal = document.getElementById('aboutModal');
+      if (event.target === aboutModal) {
+        aboutModal.style.display = 'none';
+      }
+    };
 
     // Copy & Context Menu Protection
     $(document).ready(function() {
